@@ -1,2 +1,2 @@
-2.0
-The first public version
+2.1
+A button to buy the crew a toffee

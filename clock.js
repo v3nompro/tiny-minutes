@@ -1,7 +1,7 @@
 // The page around the clock. The clock itself is clock.wasm, which is the app's own engine (see app/web), drawing in pixels.
 {
   /** Where to buy a toffee. Without an address, the page doesn't ask. build.sh fills it in from the app. */
-  const TOFFEE = '';
+  const TOFFEE = 'https://buy.stripe.com/8x2aEZajAau39Pcb9iaAw00';
 
   const THEMES = [['blue', 'Classic blue'], ['slate', 'Midnight slate'], ['black', 'Pure black'], ['knight', 'The lone knight'], ['samurai', 'The samurai'], ['watch', 'Mechanical watch'], ['eye', 'Watching eye'], ['sky', 'Skysaver']];
   const SKIES = [['clear', 'Clear'], ['cloudy', 'Cloudy'], ['rain', 'Rain'], ['sunshower', 'Sunny shower'], ['snow', 'Snow'], ['thunderstorm', 'Thunderstorm']];
