@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tiny Minutes</title>
+<meta name="description" content="A free live wallpaper for Mac and Windows: a clock that a tiny construction crew rebuilds every minute.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:title" content="Tiny Minutes">
+<meta property="og:description" content="A clock that a tiny crew rebuilds every minute. Free, for Mac and Windows.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="looks/knight.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="icon.png">
+<style>
+@font-face{font-family:Pixelify Sans;font-weight:400;font-display:swap;src:url(fonts/pixelify-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Pixelify Sans;font-weight:700;font-display:swap;src:url(fonts/pixelify-sans-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Atkinson Hyperlegible;font-weight:400;font-display:swap;src:url(fonts/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Atkinson Hyperlegible;font-weight:700;font-display:swap;src:url(fonts/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2")}
+:root{color-scheme:light;--blue:#0f3fa6;--steel:#6db9ff;--hat:#ffd21f;--ink:#101a33;--night:#2a2140;--toffee:#7a4a1f;--sky:#0f3fa6}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.logo{font-family:"Pixelify Sans","Atkinson Hyperlegible",system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.2vw,60px)}h2{font-size:clamp(30px,3.8vw,46px)}h3{font-size:24px}
+p{margin:0;max-width:62ch}a{color:inherit}img{display:block;max-width:100%;height:auto}
+a:focus-visible,button:focus-visible{outline:3px solid var(--hat);outline-offset:3px}
+.band{padding:clamp(44px,6vw,88px) max(5vw,calc(50vw - 620px))}
+.top{background:var(--sky);color:#fff;padding:20px max(5vw,calc(50vw - 620px)) 26px;transition:background .5s}
+nav{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center;margin-bottom:clamp(24px,4vw,46px)}
+.logo{font-size:26px;text-decoration:none;margin-right:auto;color:var(--hat)}
+nav a:not(.logo){display:inline-flex;min-height:44px;align-items:center;text-underline-offset:5px;text-decoration-thickness:1px}
+.say{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px 56px;align-items:end}
+.say p{font-size:19px}
+.get{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.big{display:inline-flex;flex-direction:column;justify-content:center;min-height:62px;padding:9px 22px;background:var(--hat);color:var(--ink);text-decoration:none;font-weight:700;font-size:19px;line-height:1.25;box-shadow:0 5px 0 #b98a00}
+.big small{font-weight:400;font-size:14px}.big:hover{background:#ffe05c}.big:active{transform:translateY(4px);box-shadow:0 1px 0 #b98a00}
+#clock{position:relative;height:clamp(300px,54vh,620px);background:var(--sky) url(looks/start.png) center bottom/cover;overflow:hidden;touch-action:pan-y;transition:background-color .5s}
+#clock.on{background-image:none}
+canvas{position:absolute;image-rendering:pixelated;user-select:none;-webkit-user-select:none}
+#clock.hand{cursor:grab}#clock.fist{cursor:grabbing}#clock:fullscreen{height:100vh}
+.desk{background:var(--ink);color:#fff;padding:16px max(5vw,calc(50vw - 620px)) 20px;display:grid;gap:12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.row b{flex:0 0 74px;font-weight:400;color:#b9c6e4}
+.desk button{font:inherit;font-size:16px;min-height:44px;padding:6px 14px;background:#22305a;color:#fff;border:0;cursor:pointer}
+.desk button:hover{background:#31437a}.desk button[aria-pressed=true]{background:var(--hat);color:var(--ink);font-weight:700}
+.looks{background:#fff}.looks header{display:grid;gap:12px;margin-bottom:32px}
+.wall{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px 16px}
+.wall figure{margin:0;grid-column:span 2}.wall figure:nth-child(-n+2),.wall figure:nth-child(n+6){grid-column:span 3}
+.wall img{width:100%}figcaption{padding-top:8px}
+.crew{background:var(--night);color:#fff}.crew .band-in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 44px;margin-top:34px}
+.crew h3{color:var(--hat);margin-bottom:8px}
+.shelf{display:flex;gap:18px;align-items:flex-start;overflow-x:auto;padding:36px max(5vw,calc(50vw - 620px)) 8px;margin:0 calc(-1*max(5vw,calc(50vw - 620px)))}
+.shelf img{flex:none;height:auto;image-rendering:pixelated}
+.how{background:var(--hat)}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 60px;margin-top:30px}
+ol{margin:14px 0 0;padding-left:1.4em}li{margin-bottom:9px;padding-left:4px}li::marker{font-weight:700}
+.how .big{background:var(--ink);color:#fff;box-shadow:0 5px 0 #6b5300;margin-top:14px}.how .big:hover{background:#22305a}
+.note{margin-top:30px}code{font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.own{background:var(--blue);color:#fff}.own p+p{margin-top:14px}
+.treat{background:var(--toffee);color:#fff}.treat .two{align-items:center;margin:0}
+.treat svg{width:100%;max-width:440px;height:auto;justify-self:center}.treat .big{margin-top:22px}.treat p{margin-top:14px}
+footer{background:var(--ink);color:#d5def3;font-size:16px}footer a{text-underline-offset:4px}footer p+p{margin-top:12px}footer b{color:#fff}
+@media(max-width:820px){.say,.two,.crew .band-in{grid-template-columns:minmax(0,1fr)}.wall figure:nth-child(n){grid-column:span 6}.row b{flex-basis:100%}nav{gap:0 20px}.logo{flex-basis:100%}}
+@media(min-width:560px) and (max-width:820px){.wall figure:nth-child(n+4){grid-column:span 3}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top">
+<nav><a class="logo" href="#top">Tiny Minutes</a><a href="#looks">Looks</a><a href="#install">Install</a><a href="#privacy">Privacy</a><a href="#toffee" data-toffee hidden>Toffee</a></nav>
+<div class="say" id="top">
+<div><h1>A clock that a tiny crew rebuilds every minute</h1></div>
+<div><p>It lives on your desktop, behind your icons. The one below is real: pick up a worker and see what happens.</p>
+<div class="get"><a class="big" href="downloads/Tiny-Minutes-Mac.zip" download>Download for Mac<small>Free, macOS 14 or later</small></a><a class="big" href="downloads/Tiny-Minutes-Windows.zip" download>Download for Windows<small>Free, 64-bit Windows 10 or 11</small></a></div></div>
+</div>
+</div>
+<section id="clock" aria-label="The clock, live. Workers rebuild its digits every minute."></section>
+<div class="desk" id="desk" hidden>
+<div class="row" id="themes" role="group" aria-label="Look"><b>Look</b></div>
+<div class="row" id="skies" role="group" aria-label="Weather"><b>Weather</b></div>
+<div class="row" id="acts" role="group" aria-label="Try it"><b>Try it</b></div>
+</div>
+
+<main>
+<section class="band looks" id="looks">
+<header><h2>Nine looks, in pixels, letters or dust</h2><p>The app can draw almost every look in three ways: large pixels, ASCII characters, or fine dust that drifts and settles. All of these pictures were drawn by it.</p></header>
+<div class="wall" id="wall"></div>
+</section>
+
+<section class="band crew">
+<h2>What the crew does all day</h2>
+<div class="band-in">
+<div><h3>They dress for your weather</h3><p>Choose your city and the clock gets the sky outside: raincoats in the rain, scarves in the snow, ice lollies in the sun. In a thunderstorm, lightning can break a digit, and somebody has to fix it.</p></div>
+<div><h3>You can annoy them</h3><p>Pick one up, shake them, drop them. The others come over to help, then get back to work, because the minute won't wait.</p></div>
+<div><h3>They never quite behave</h3><p>There are dozens of skits: a goose that steals the tea, a dog that runs the site, a barbell that wins. On New Year's Eve they put on a whole show.</p></div>
+</div>
+<div class="shelf" id="shelf" tabindex="0" role="group" aria-label="The seven widgets"></div>
+<p>Seven small widgets are run by the crew too, and a few workers can look after the icons on your desktop. On Windows, the clock is also a screen saver.</p>
+</section>
+
+<section class="band how" id="install">
+<h2>Install it</h2>
+<div class="two">
+<div><h3>On a Mac</h3><ol><li>Open the zip and move Tiny Minutes to your Applications folder.</li><li>Open it. Your Mac says that it can't check the app. Click Done.</li><li>Go to System Settings, then Privacy &amp; Security. Scroll down, click Open Anyway and confirm.</li></ol><a class="big" href="downloads/Tiny-Minutes-Mac.zip" download>Download for Mac<small>Version 2.0, 2.3 MB, Apple silicon and Intel</small></a></div>
+<div><h3>On Windows</h3><ol><li>Open the zip and put the files somewhere they can stay.</li><li>Open Tiny Minutes.exe. If Windows shows a blue warning, click More info, then Run anyway.</li><li>For the screen saver, right-click Tiny Minutes.scr and choose Install.</li></ol><a class="big" href="downloads/Tiny-Minutes-Windows.zip" download>Download for Windows<small>Version 2.0, 2.4 MB, 64-bit</small></a></div>
+</div>
+<div class="note"><p>When there is a new version, the app tells you. Quit the old one, download the new one here and put it in the same place. Your settings stay. Your computer may ask you the same questions again.</p></div>
+<div class="note"><p>Why the warnings? This is a hobby, and I haven't paid Apple and Microsoft to vouch for it. Only do this for apps that you trust. To check that a download is the one from this page, compare its SHA-256:</p><p><code>Mac 69c26ca1bc529f1afeaa2425a76ef7d5e72717f99e207bbd80e424739d7fac31</code><br><code>Windows 82eae2ca95a4351aa7375ab94be21114a9728ddfcabdbdc065262ea8e8361d55</code></p></div>
+</section>
+
+<section class="band own" id="privacy">
+<h2>Your clock is none of my business</h2>
+<div class="two">
+<div><p>There is no account, no tracking and no advertising. Your settings and your to-do list are two small files on your own computer.</p><p>The small crew asks where the icons on your desktop are, never what they are called, and never moves or opens any.</p></div>
+<div><p>Once a day, the app reads a small file from this page to find out whether there is a new version. You can switch that off in the menu. Apart from that, it goes online only for things that you switch on. For the weather, it sends the city that you search for and your place, rounded to about 1 km, to Open-Meteo. For the planes in the Skysaver look, it sends your place, rounded to about 10 km, to adsb.lol. Like every site you visit, they see your internet address. I get nothing.</p><p>This page has no cookies and loads nothing from anybody else. GitHub hosts it and logs visits for security, which I can't see.</p></div>
+</div>
+</section>
+
+<section class="band treat" id="toffee" data-toffee hidden>
+<div class="two">
+<div><h2>Buy me a toffee</h2><p>Tiny Minutes is free and stays free. If the crew made you smile, you can buy me a toffee. You choose how much, and you pay on Stripe's own page. If you paid by mistake, tell me and you get it back.</p><a class="big" id="pay" href="#toffee" rel="noopener">Buy me a toffee<small>Opens Stripe</small></a></div>
+<svg id="sweet" viewBox="0 0 23 9" shape-rendering="crispEdges" role="img" aria-label="A large toffee, wrapped in gold"></svg>
+</div>
+</section>
+</main>
+
+<footer class="band">
+<p><b>Questions, or something broken?</b> <a href="https://github.com/v3nompro/tiny-minutes/issues">Tell me on GitHub</a>.</p>
+<p><b>Thanks to</b> <a href="https://open-meteo.com/">Open-Meteo</a> for the weather (CC BY 4.0), <a href="https://www.adsb.lol/">adsb.lol</a> for the planes (<a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>), and <a href="https://github.com/cpaczek/skylight">Skylight</a> by Cameron Paczek, whose star list is in the Skysaver look.</p>
+<p>Clocks with tiny workers were around before this one. If you like building things, look at <a href="https://github.com/pcupit/SegmentCrew">SegmentCrew</a>, which runs on a small display that you wire up yourself.</p>
+<p>The <a href="Licences.txt">licences</a> of everything that is inside the app are here and in each download.</p>
+</footer>
+<script src="clock.js"></script>
+</body>
+</html>
