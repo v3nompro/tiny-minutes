@@ -14,6 +14,11 @@ Code that is part of the app, all under the MIT License, see below
   bitflags                                   Copyright (c) 2014 The Rust Project Developers
   objc2, block2, dispatch2 (Mac)             by Mads Marquart, Mary and contributors, https://github.com/madsmtm/objc2
   windows-rs (Windows)                       Copyright (c) Microsoft Corporation
+  zune-jpeg, zune-core                       Copyright (c) zune-image developers
+
+The lone knight
+  He was made for this app with Blender, https://www.blender.org/. The body under his armour started from
+  the base mesh of MakeHuman, http://www.makehumancommunity.org/, which is in the public domain (CC0).
 
 Letters
   The letters of the ASCII style come from the font DejaVu Sans Mono Bold, see the end.

@@ -7,7 +7,7 @@
   const SKIES = [['clear', 'Clear'], ['cloudy', 'Cloudy'], ['rain', 'Rain'], ['sunshower', 'Sunny shower'], ['snow', 'Snow'], ['thunderstorm', 'Thunderstorm']];
   const ACTS = [[0, 'Change a minute'], [1, 'Break a digit'], [2, 'Zap a worker'], [3, 'Play a skit'], [5, 'New Year']];
   const LOOKS = [
-    ['knight', 'The lone knight, in dust', 'A knight in armour sits in a field of flowers at sunset, holding a flower. Workers on ladders change the last digit of the clock.'],
+    ['knight', 'The lone knight, in dust', 'A knight in full armour with a red cape sits in a field of flowers at sunset and looks at one that he has picked. His sword stands in the ground, next to the clock.'],
     ['samurai', 'The samurai, in dust', 'A samurai with a straw hat in front of a huge red sun, next to the clock.'],
     ['fish-tank', 'Fish tank, always in ink', 'Koi painted in ink swim under the clock while divers change a digit with torches.'],
     ['ascii-rain', 'Midnight slate, in ASCII characters', 'The clock in the rain, made of characters. Workers in raincoats carry a yellow segment up a ladder.'],
@@ -44,7 +44,7 @@
   // The clock
 
   const run = async () => {
-    const answer = await fetch('clock.wasm?d4adbe84');
+    const answer = await fetch('clock.wasm?5fd281eb');
     const { instance } = await WebAssembly.instantiate(await answer.arrayBuffer(), {});
     const clock = instance.exports, box = $('clock'), canvas = make('canvas'), pen = canvas.getContext('2d', { alpha: false });
     const density = () => window.devicePixelRatio || 1;

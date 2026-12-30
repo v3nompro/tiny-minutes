@@ -8,7 +8,7 @@
 <meta property="og:title" content="Tiny Minutes">
 <meta property="og:description" content="A clock that a tiny crew rebuilds every minute. Free, for Mac and Windows.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="looks/knight.jpg">
+<meta property="og:image" content="https://v3nompro.github.io/tiny-minutes/looks/knight.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="icon.png">
 <style>
@@ -39,7 +39,7 @@ nav a:not(.logo){display:inline-flex;min-height:44px;align-items:center;text-und
 canvas{position:absolute;image-rendering:pixelated;user-select:none;-webkit-user-select:none}
 #clock.hand{cursor:grab}#clock.fist{cursor:grabbing}#clock:fullscreen{height:100vh}
 .desk{background:var(--ink);color:#fff;padding:16px max(5vw,calc(50vw - 620px)) 20px;display:grid;gap:12px}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.row b{flex:0 0 74px;font-weight:400;color:#b9c6e4}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-left:82px}.row b{flex:0 0 74px;margin-left:-82px;font-weight:400;color:#b9c6e4}
 .desk button{font:inherit;font-size:16px;min-height:44px;padding:6px 14px;background:#22305a;color:#fff;border:0;cursor:pointer}
 .desk button:hover{background:#31437a}.desk button[aria-pressed=true]{background:var(--hat);color:var(--ink);font-weight:700}
 .looks{background:#fff}.looks header{display:grid;gap:12px;margin-bottom:32px}
@@ -58,7 +58,7 @@ ol{margin:14px 0 0;padding-left:1.4em}li{margin-bottom:9px;padding-left:4px}li::
 .treat{background:var(--toffee);color:#fff}.treat .two{align-items:center;margin:0}
 .treat svg{width:100%;max-width:440px;height:auto;justify-self:center}.treat .big{margin-top:22px}.treat p{margin-top:14px}
 footer{background:var(--ink);color:#d5def3;font-size:16px}footer a{text-underline-offset:4px}footer p+p{margin-top:12px}footer b{color:#fff}
-@media(max-width:820px){.say,.two,.crew .band-in{grid-template-columns:minmax(0,1fr)}.wall figure:nth-child(n){grid-column:span 6}.row b{flex-basis:100%}nav{gap:0 20px}.logo{flex-basis:100%}}
+@media(max-width:820px){.say,.two,.crew .band-in{grid-template-columns:minmax(0,1fr)}.wall figure:nth-child(n){grid-column:span 6}.row{padding-left:0}.row b{flex-basis:100%;margin-left:0}nav{gap:0 20px}.logo{flex-basis:100%}}
 @media(min-width:560px) and (max-width:820px){.wall figure:nth-child(n+4){grid-column:span 3}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
@@ -99,11 +99,11 @@ footer{background:var(--ink);color:#d5def3;font-size:16px}footer a{text-underlin
 <section class="band how" id="install">
 <h2>Install it</h2>
 <div class="two">
-<div><h3>On a Mac</h3><ol><li>Open the zip and move Tiny Minutes to your Applications folder.</li><li>Open it. Your Mac says that it can't check the app. Click Done.</li><li>Go to System Settings, then Privacy &amp; Security. Scroll down, click Open Anyway and confirm.</li></ol><a class="big" href="downloads/Tiny-Minutes-Mac.zip" download>Download for Mac<small>Version 2.1, 2.3 MB, Apple silicon and Intel</small></a></div>
-<div><h3>On Windows</h3><ol><li>Open the zip and put the files somewhere they can stay.</li><li>Open Tiny Minutes.exe. If Windows shows a blue warning, click More info, then Run anyway.</li><li>For the screen saver, right-click Tiny Minutes.scr and choose Install.</li></ol><a class="big" href="downloads/Tiny-Minutes-Windows.zip" download>Download for Windows<small>Version 2.1, 2.4 MB, 64-bit</small></a></div>
+<div><h3>On a Mac</h3><ol><li>Open the zip and move Tiny Minutes to your Applications folder.</li><li>Open it. Your Mac says that it can't check the app. Click Done.</li><li>Go to System Settings, then Privacy &amp; Security. Scroll down, click Open Anyway and confirm.</li></ol><a class="big" href="downloads/Tiny-Minutes-Mac.zip" download>Download for Mac<small>Version 2.2, 4.8 MB, Apple silicon and Intel</small></a></div>
+<div><h3>On Windows</h3><ol><li>Open the zip and put the files somewhere they can stay.</li><li>Open Tiny Minutes.exe. If Windows shows a blue warning, click More info, then Run anyway.</li><li>For the screen saver, right-click Tiny Minutes.scr and choose Install.</li></ol><a class="big" href="downloads/Tiny-Minutes-Windows.zip" download>Download for Windows<small>Version 2.2, 5.0 MB, 64-bit</small></a></div>
 </div>
 <div class="note"><p>When there is a new version, the app tells you. Quit the old one, download the new one here and put it in the same place. Your settings stay. Your computer may ask you the same questions again.</p></div>
-<div class="note"><p>Why the warnings? This is a hobby, and I haven't paid Apple and Microsoft to vouch for it. Only do this for apps that you trust. To check that a download is the one from this page, compare its SHA-256:</p><p><code>Mac 38a33a0a6c03f13adc32880d6c407401035c5be79cece790c6b380ba339534b1</code><br><code>Windows c0f0b350084e5d9fccc3dc1e0f9bde0b890d68698ab89d7bc185c8c6c7a2c1ef</code></p></div>
+<div class="note"><p>Why the warnings? This is a hobby, and I haven't paid Apple and Microsoft to vouch for it. Only do this for apps that you trust. To check that a download is the one from this page, compare its SHA-256:</p><p><code>Mac 3eea33622590f791d5823dd8949d80b770e8deb66c125142084578c5620599ec</code><br><code>Windows 7bd70fd5d3687fd6aaa3183cdcf2b824f4fd4dacd11903916c726360cf23f0aa</code></p></div>
 </section>
 
 <section class="band own" id="privacy">
@@ -128,6 +128,6 @@ footer{background:var(--ink);color:#d5def3;font-size:16px}footer a{text-underlin
 <p>Clocks with tiny workers were around before this one. If you like building things, look at <a href="https://github.com/pcupit/SegmentCrew">SegmentCrew</a>, which runs on a small display that you wire up yourself.</p>
 <p>The <a href="Licences.txt">licences</a> of everything that is inside the app are here and in each download.</p>
 </footer>
-<script src="clock.js?42fce6fd"></script>
+<script src="clock.js?36aae36b"></script>
 </body>
 </html>
