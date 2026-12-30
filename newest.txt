@@ -1,2 +1,2 @@
-2.2
-A knight like in a film
+2.2.1
+The picture no longer starts over when the Dock changes

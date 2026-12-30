@@ -44,7 +44,7 @@
   // The clock
 
   const run = async () => {
-    const answer = await fetch('clock.wasm?5fd281eb');
+    const answer = await fetch('clock.wasm?a46d00ae');
     const { instance } = await WebAssembly.instantiate(await answer.arrayBuffer(), {});
     const clock = instance.exports, box = $('clock'), canvas = make('canvas'), pen = canvas.getContext('2d', { alpha: false });
     const density = () => window.devicePixelRatio || 1;
