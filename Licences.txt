@@ -15,6 +15,26 @@ Code that is part of the app, all under the MIT License, see below
   objc2, block2, dispatch2 (Mac)             by Mads Marquart, Mary and contributors, https://github.com/madsmtm/objc2
   windows-rs (Windows)                       Copyright (c) Microsoft Corporation
   zune-jpeg, zune-core                       Copyright (c) zune-image developers
+  On Linux also:
+  wayland-rs, dlib                           Copyright (c) 2015 Elinor Berger
+  x11-dl                                     by the x11-rs contributors, https://github.com/AltF02/x11-rs
+  xkbcommon-dl                               Copyright (c) 2023 Kirill Chibisov
+  xkeysym                                    Copyright (c) 2022-2023 John Nunley
+  glow                                       by Joshua Groves and contributors, https://github.com/grovesNL/glow
+  khronos-egl                                by Timothée Haudebourg, https://github.com/timothee-haudebourg/khronos-egl
+  rustix, linux-raw-sys                      by Dan Gohman and contributors, https://github.com/bytecodealliance/rustix
+  cfg-if, scoped-tls                         Copyright (c) 2014 Alex Crichton
+  downcast-rs                                Copyright (c) 2020 Ashish Myles and contributors
+  log                                        Copyright (c) 2014 The Rust Project Developers
+  memchr                                     Copyright (c) 2015 Andrew Gallant
+  once_cell                                  by Aleksey Kladov, https://github.com/matklad/once_cell
+  smallvec                                   Copyright (c) 2018 The Servo Project Developers
+  libloading                                 Copyright (c) 2015 Simonas Kazlauskas. ISC License, see below
+  The descriptions of the Wayland protocols  Copyright (c) 2008-2013 Kristian Høgsberg, 2010-2013 Intel Corporation,
+                                             2013 Jasper St. Pierre, 2013 Rafael Antognolli, 2013-2016 Collabora, Ltd.,
+                                             2015-2017 Red Hat Inc., 2015-2017 Samsung Electronics Co., Ltd,
+                                             2017 Drew DeVault, 2018 The Chromium Authors, 2022 Kenny Levinsen,
+                                             2023 Simon Ser
 
 The lone knight
   He was made for this app with Blender, https://www.blender.org/. The body under his armour started from
@@ -49,6 +69,20 @@ CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
 OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
+
+
+ISC LICENSE
+
+Permission to use, copy, modify, and/or distribute this software for any purpose with or without
+fee is hereby granted, provided that the above copyright notice and this permission notice appear
+in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS
+SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE
+AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT,
+NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
+THIS SOFTWARE.
 
 
 DEJAVU FONTS

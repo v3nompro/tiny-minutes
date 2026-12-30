@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <title>Tiny Minutes</title>
-<meta name="description" content="A free live wallpaper for Mac and Windows: a clock that a tiny construction crew rebuilds every minute.">
+<meta name="description" content="A free live wallpaper for Mac, Windows and Linux: a clock that a tiny construction crew rebuilds every minute.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta property="og:title" content="Tiny Minutes">
-<meta property="og:description" content="A clock that a tiny crew rebuilds every minute. Free, for Mac and Windows.">
+<meta property="og:description" content="A clock that a tiny crew rebuilds every minute. Free, for Mac, Windows and Linux.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://v3nompro.github.io/tiny-minutes/looks/knight.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -50,15 +50,15 @@ canvas{position:absolute;image-rendering:pixelated;user-select:none;-webkit-user
 .crew h3{color:var(--hat);margin-bottom:8px}
 .shelf{display:flex;gap:18px;align-items:flex-start;overflow-x:auto;padding:36px max(5vw,calc(50vw - 620px)) 8px;margin:0 calc(-1*max(5vw,calc(50vw - 620px)))}
 .shelf img{flex:none;height:auto;image-rendering:pixelated}
-.how{background:var(--hat)}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 60px;margin-top:30px}
+.how{background:var(--hat)}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 44px;margin-top:30px}.three>div{display:flex;flex-direction:column;align-items:flex-start}.three ol{margin-bottom:14px}.how .three .big{margin-top:auto}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 60px;margin-top:30px}
 ol{margin:14px 0 0;padding-left:1.4em}li{margin-bottom:9px;padding-left:4px}li::marker{font-weight:700}
 .how .big{background:var(--ink);color:#fff;box-shadow:0 5px 0 #6b5300;margin-top:14px}.how .big:hover{background:#22305a}
-.note{margin-top:30px}code{font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.note{margin-top:30px}#linux{margin-top:48px}.note h3{margin-bottom:6px}.note p+p{margin-top:8px}code{font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
 .own{background:var(--blue);color:#fff}.own p+p{margin-top:14px}
 .treat{background:var(--toffee);color:#fff}.treat .two{align-items:center;margin:0}
 .treat svg{width:100%;max-width:440px;height:auto;justify-self:center}.treat .big{margin-top:22px}.treat p{margin-top:14px}
 footer{background:var(--ink);color:#d5def3;font-size:16px}footer a{text-underline-offset:4px}footer p+p{margin-top:12px}footer b{color:#fff}
-@media(max-width:820px){.say,.two,.crew .band-in{grid-template-columns:minmax(0,1fr)}.wall figure:nth-child(n){grid-column:span 6}.row{padding-left:0}.row b{flex-basis:100%;margin-left:0}nav{gap:0 20px}.logo{flex-basis:100%}}
+@media(max-width:820px){.say,.two,.three,.crew .band-in{grid-template-columns:minmax(0,1fr)}.wall figure:nth-child(n){grid-column:span 6}.row{padding-left:0}.row b{flex-basis:100%;margin-left:0}nav{gap:0 20px}.logo{flex-basis:100%}}
 @media(min-width:560px) and (max-width:820px){.wall figure:nth-child(n+4){grid-column:span 3}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
@@ -69,7 +69,7 @@ footer{background:var(--ink);color:#d5def3;font-size:16px}footer a{text-underlin
 <div class="say" id="top">
 <div><h1>A clock that a tiny crew rebuilds every minute</h1></div>
 <div><p>It lives on your desktop, behind your icons. The one below is real: pick up a worker and see what happens.</p>
-<div class="get"><a class="big" href="downloads/Tiny-Minutes-Mac.zip" download>Download for Mac<small>Free, macOS 14 or later</small></a><a class="big" href="downloads/Tiny-Minutes-Windows.zip" download>Download for Windows<small>Free, 64-bit Windows 10 or 11</small></a></div></div>
+<div class="get"><a class="big" href="downloads/Tiny-Minutes-Mac.zip" download>Download for Mac<small>Free, macOS 14 or later</small></a><a class="big" href="downloads/Tiny-Minutes-Windows.zip" download>Download for Windows<small>Free, 64-bit Windows 10 or 11</small></a><a class="big" href="downloads/Tiny-Minutes-Linux.flatpak" download>Download for Linux<small>Free, a Flatpak for most desktops</small></a></div></div>
 </div>
 </div>
 <section id="clock" aria-label="The clock, live. Workers rebuild its digits every minute."></section>
@@ -93,17 +93,19 @@ footer{background:var(--ink);color:#d5def3;font-size:16px}footer a{text-underlin
 <div><h3>They never quite behave</h3><p>There are dozens of skits: a goose that steals the tea, a dog that runs the site, a barbell that wins. On New Year's Eve they put on a whole show.</p></div>
 </div>
 <div class="shelf" id="shelf" tabindex="0" role="group" aria-label="The seven widgets"></div>
-<p>Seven small widgets are run by the crew too, and a few workers can look after the icons on your desktop. On Windows, the clock is also a screen saver.</p>
+<p>Seven small widgets are run by the crew too, and on Mac and Windows a few workers can look after the icons on your desktop. On Windows, the clock is also a screen saver.</p>
 </section>
 
 <section class="band how" id="install">
 <h2>Install it</h2>
-<div class="two">
+<div class="three">
 <div><h3>On a Mac</h3><ol><li>Open the zip and move Tiny Minutes to your Applications folder.</li><li>Open it. Your Mac says that it can't check the app. Click Done.</li><li>Go to System Settings, then Privacy &amp; Security. Scroll down, click Open Anyway and confirm.</li></ol><a class="big" href="downloads/Tiny-Minutes-Mac.zip" download>Download for Mac<small>Version 2.2.1, 4.8 MB, Apple silicon and Intel</small></a></div>
 <div><h3>On Windows</h3><ol><li>Open the zip and put the files somewhere they can stay.</li><li>Open Tiny Minutes.exe. If Windows shows a blue warning, click More info, then Run anyway.</li><li>For the screen saver, right-click Tiny Minutes.scr and choose Install.</li></ol><a class="big" href="downloads/Tiny-Minutes-Windows.zip" download>Download for Windows<small>Version 2.2.1, 5.0 MB, 64-bit</small></a></div>
+<div><h3>On Linux</h3><ol><li>You need Flatpak. Many systems have it. If yours doesn't, <a href="https://flathub.org/setup">set it up</a> first.</li><li>Open the file with your software app, or run <code>flatpak install --user Tiny-Minutes-Linux.flatpak</code> in the folder with the file. The first time, it also gets the parts that Flatpak apps share, which are much larger.</li><li>Open Tiny Minutes from your apps.</li></ol><a class="big" href="downloads/Tiny-Minutes-Linux.flatpak" download>Download for Linux<small>Version 2.2.1, 2.4 MB, Intel and AMD</small></a></div>
 </div>
-<div class="note"><p>When there is a new version, the app tells you. Quit the old one, download the new one here and put it in the same place. Your settings stay. Your computer may ask you the same questions again.</p></div>
-<div class="note"><p>Why the warnings? This is a hobby, and I haven't paid Apple and Microsoft to vouch for it. Only do this for apps that you trust. To check that a download is the one from this page, compare its SHA-256:</p><p><code>Mac 979e6d442aa8130e8765bf4f8240dabf7244975f38d32b886fa758b8667052ca</code><br><code>Windows cb0a4d0b2412d5675795892bee183e89de2723832a32efcf2fd593fea2abe64a</code></p></div>
+<div class="note" id="linux"><h3>Which Linux desktops?</h3><p>On GNOME and Ubuntu, your desktop icons stay in front of the crew. On KDE Plasma, Cinnamon and Xfce, the clock covers them. Sway, Hyprland, niri and COSMIC keep every Flatpak from drawing behind the windows until you allow it. For that, run this once:</p><p><code>flatpak override --user --nosocket=wayland --filesystem=xdg-run/wayland-0 --filesystem=xdg-run/wayland-1 io.github.v3nompro.TinyMinutes</code></p><p>The Linux version is new. It was tried on GNOME, KDE Plasma, Cinnamon, Xfce, Openbox and Sway. If it doesn't work on yours, <a href="https://github.com/v3nompro/tiny-minutes/issues">tell me</a>. For a computer with an ARM chip, take <a href="downloads/Tiny-Minutes-Linux-ARM.flatpak" download>this file</a> instead.</p></div>
+<div class="note"><p>When there is a new version, the app tells you. Quit the old one, download the new one here and put it in the same place. On Linux, install the new file over the old one. Your settings stay. Your computer may ask you the same questions again.</p></div>
+<div class="note"><p>Why do Mac and Windows warn you? This is a hobby, and I haven't paid Apple and Microsoft to vouch for it. Only do this for apps that you trust. To check that a download is the one from this page, compare its SHA-256:</p><p><code>Mac 979e6d442aa8130e8765bf4f8240dabf7244975f38d32b886fa758b8667052ca</code><br><code>Windows cb0a4d0b2412d5675795892bee183e89de2723832a32efcf2fd593fea2abe64a</code><br><code>Linux a5fc801eb21bedae86a1968c00c0a9f9e75fe01e9de3995cb151fc800acde68e</code><br><code>Linux on ARM 1457e0113371c59750121f4e936426d8664bf83121e98bd18ad4911c7bb11fc6</code></p></div>
 </section>
 
 <section class="band own" id="privacy">
